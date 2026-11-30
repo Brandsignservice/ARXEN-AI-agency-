@@ -7,7 +7,7 @@ import Services, { ServiceRows } from '../components/Services'
 import Approach, { ApproachDetail } from '../components/Approach'
 import Intelligence, { StatementBand } from '../components/Intelligence'
 import { CopyEmail, CtaBand } from '../components/Shared'
-import { ArrowLink, Eyebrow, InstagramIcon, LinkedInIcon, PageHero, PrimaryButton, Reveal } from '../components/ui'
+import { ArrowLink, Eyebrow, LinkedInIcon, PageHero, PrimaryButton, Reveal, WhatsAppIcon } from '../components/ui'
 
 export function Home({ ready }) {
   return (
@@ -215,7 +215,7 @@ export function ContactPage({ ready }) {
               ))}
             </ol>
             <Reveal className="social-cards" delay={120}>
-              <SocialCard channel={SOCIAL.instagram} icon={<InstagramIcon size={18} />} />
+              <SocialCard channel={SOCIAL.whatsapp} icon={<WhatsAppIcon size={18} />} />
               <SocialCard channel={SOCIAL.linkedin} icon={<LinkedInIcon size={18} />} />
             </Reveal>
             <Reveal delay={180}>

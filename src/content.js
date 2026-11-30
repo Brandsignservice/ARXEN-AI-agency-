@@ -3,6 +3,7 @@
 export const EMAIL = 'arxenaiservices@gmail.com'
 
 export const SOCIAL = {
+  whatsapp: { label: 'WhatsApp', handle: '+880 1912 504891', href: 'https://wa.me/8801912504891' },
   instagram: { label: 'Instagram', handle: '@arxenai', href: 'https://www.instagram.com/arxenai' },
   linkedin: { label: 'LinkedIn', handle: 'Rifat Kai • ARXEN AI', href: 'https://www.linkedin.com/in/rifat-kai-50a211390' },
 }

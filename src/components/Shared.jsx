@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Check, ChevronRight, Copy } from 'lucide-react'
 import { EMAIL, SOCIAL } from '../content'
 import { Link } from '../router'
-import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal } from './ui'
+import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal, WhatsAppIcon } from './ui'
 
 export function CopyEmail() {
   const [copied, setCopied] = useState(false)
@@ -63,6 +63,9 @@ export function Footer() {
             for intelligence.
           </p>
           <div className="footer-social">
+            <a href={SOCIAL.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`Message ARXEN on WhatsApp (${SOCIAL.whatsapp.handle})`}>
+              <WhatsAppIcon size={17} />
+            </a>
             <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`ARXEN on Instagram (${SOCIAL.instagram.handle})`}>
               <InstagramIcon size={17} />
             </a>
@@ -82,6 +85,9 @@ export function Footer() {
             <span>CONNECT</span>
             <Link href="/contact">Contact</Link>
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={SOCIAL.whatsapp.href} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
             <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer">
               Instagram
             </a>
