@@ -76,7 +76,6 @@ export function Footer() {
             <span>EXPLORE</span>
             <Link href="/services">Services</Link>
             <Link href="/approach">Approach</Link>
-            <Link href="/intelligence">Intelligence</Link>
             <Link href="/about">About</Link>
           </div>
           <div>

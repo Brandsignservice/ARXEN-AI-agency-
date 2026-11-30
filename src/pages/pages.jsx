@@ -50,22 +50,6 @@ export function ApproachPage({ ready }) {
         lede="The most powerful technology disappears into the work. We pair deep technical craft with a clear-eyed view of your business to build intelligence that feels inevitable."
       />
       <ApproachDetail />
-      <CtaBand />
-    </>
-  )
-}
-
-export function IntelligencePage({ ready }) {
-  return (
-    <>
-      <PageHero
-        ready={ready}
-        number="03"
-        label="THE DIFFERENCE"
-        form="wave"
-        lines={['Built for the', <em key="e">edge.</em>]}
-        lede="Purpose-built systems, designed into the architecture and tuned to your world, your workflows, and your decisions."
-      />
       <Intelligence />
       <CtaBand />
     </>
@@ -77,7 +61,7 @@ export function AboutPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="04"
+        number="03"
         label="ABOUT ARXEN"
         form="sphere"
         lines={['Infrastructure', <em key="i">for intelligence.</em>]}
@@ -111,7 +95,7 @@ export function AboutPage({ ready }) {
           <Reveal className="about-links">
             <ArrowLink href="/services">What we build</ArrowLink>
             <ArrowLink href="/approach">How we work</ArrowLink>
-            <ArrowLink href="/intelligence">What sets us apart</ArrowLink>
+            <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>
           </Reveal>
         </div>
       </section>

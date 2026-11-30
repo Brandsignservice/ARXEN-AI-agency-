@@ -21,7 +21,6 @@ export const PAY = {
 export const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/approach', label: 'Approach' },
-  { href: '/intelligence', label: 'Intelligence' },
   { href: '/about', label: 'About' },
   { href: '/pay', label: 'Pay' },
 ]
@@ -31,7 +30,6 @@ export const titles = {
   '/': 'ARXEN — AI Systems',
   '/services': 'Services — ARXEN',
   '/approach': 'Approach — ARXEN',
-  '/intelligence': 'Intelligence — ARXEN',
   '/about': 'About — ARXEN',
   '/contact': 'Contact — ARXEN',
   '/pay': 'Pay — ARXEN',
