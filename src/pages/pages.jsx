@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { ArrowUpRight, Send } from 'lucide-react'
-import { EMAIL, SOCIAL, beliefs, facts, nextSteps, services } from '../content'
+import { EMAIL, SOCIAL, beliefs, facts, nextSteps, projects, services } from '../content'
 import { Link } from '../router'
 import Hero from '../components/Hero'
+import ProjectsTeaser, { ProjectGrid } from '../components/Projects'
 import Services, { ServiceRows } from '../components/Services'
 import Approach, { ApproachDetail } from '../components/Approach'
 import Intelligence, { StatementBand } from '../components/Intelligence'
@@ -14,8 +15,25 @@ export function Home({ ready }) {
     <>
       <Hero ready={ready} />
       <Services />
+      <ProjectsTeaser />
       <Approach />
       <StatementBand />
+      <CtaBand />
+    </>
+  )
+}
+
+export function ProjectsPage({ ready }) {
+  return (
+    <>
+      <PageHero
+        ready={ready}
+        number="02"
+        label="SELECTED WORK"
+        lines={['Built to be', <em key="s">seen.</em>]}
+        lede={`${projects.length} concept websites across ${projects.length} industries, each designed and built end to end. Open any of them to explore the live site.`}
+      />
+      <ProjectGrid />
       <CtaBand />
     </>
   )
@@ -26,7 +44,7 @@ export function ServicesPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="01"
+        number="03"
         label="OUR CORE SERVICES"
         form="all"
         lines={['Beyond automation.', <em key="a">Advantage.</em>]}
@@ -43,7 +61,7 @@ export function ApproachPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="02"
+        number="04"
         label="OUR APPROACH"
         form="coil"
         lines={['Make the', <em key="c">complex</em>, 'inevitable.']}
@@ -61,7 +79,7 @@ export function AboutPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="03"
+        number="01"
         label="ABOUT ARXEN"
         form="sphere"
         lines={['Infrastructure', <em key="i">for intelligence.</em>]}
@@ -93,6 +111,7 @@ export function AboutPage({ ready }) {
           </div>
 
           <Reveal className="about-links">
+            <ArrowLink href="/projects">Our projects</ArrowLink>
             <ArrowLink href="/services">What we build</ArrowLink>
             <ArrowLink href="/approach">How we work</ArrowLink>
             <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>
