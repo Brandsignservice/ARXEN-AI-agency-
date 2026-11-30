@@ -44,7 +44,7 @@ export function StatementBand() {
   return (
     <section className="intelligence statement-band section-pad">
       <div className="section-shell">
-        <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
+        <Eyebrow number="04">THE DIFFERENCE</Eyebrow>
         <Statement />
         <Reveal delay={120}>
           <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>
@@ -60,7 +60,7 @@ export default function Intelligence() {
     <section className="intelligence section-pad" id="difference">
       <div className="section-shell">
         <div className="intel-head">
-          <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
+          <Eyebrow>THE DIFFERENCE</Eyebrow>
           <Lines lines={['Built for the', <em key="e">edge.</em>]} />
         </div>
         <div className="intel-grid">

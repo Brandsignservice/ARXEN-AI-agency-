@@ -20,21 +20,38 @@ export const PAY = {
 
 // Pages shown in the navigation, in order.
 export const navLinks = [
+  { href: '/about', label: 'About' },
+  { href: '/projects', label: 'Projects' },
   { href: '/services', label: 'Services' },
   { href: '/approach', label: 'Approach' },
-  { href: '/about', label: 'About' },
   { href: '/pay', label: 'Pay' },
 ]
 
 // Browser tab titles per page.
 export const titles = {
   '/': 'ARXEN — AI Systems',
+  '/projects': 'Projects — ARXEN',
   '/services': 'Services — ARXEN',
   '/approach': 'Approach — ARXEN',
   '/about': 'About — ARXEN',
   '/contact': 'Contact — ARXEN',
   '/pay': 'Pay — ARXEN',
 }
+
+// Showcase on the Projects page, in this order. Each tile shows the image at
+// public/assets/projects/<slug>.webp (a 1200x750 capture of the site's front page).
+export const projects = [
+  { no: '01', slug: 'nexora', name: 'NEXORA', kind: 'Smartwatch launch', url: 'https://nexora-ashy-two.vercel.app' },
+  { no: '02', slug: 'velox', name: 'VELOX', kind: 'Hypercar', url: 'https://velox-zeta-five.vercel.app' },
+  { no: '03', slug: 'atelier', name: 'ATELIER', kind: 'Architecture & interiors', url: 'https://atelier-ten-blush.vercel.app' },
+  { no: '04', slug: 'maison-elan', name: 'MAISON ÉLAN', kind: 'Fashion house', url: 'https://maison-elan-swart.vercel.app' },
+  { no: '05', slug: 'syntra-ai', name: 'SYNTRA AI', kind: 'AI platform', url: 'https://syntra-ai-sand.vercel.app' },
+  { no: '06', slug: 'aurelia', name: 'AURELIA', kind: 'Luxury travel', url: 'https://aurelia-three-indol.vercel.app' },
+  { no: '07', slug: 'monvex', name: 'MONVEX', kind: 'Digital banking', url: 'https://monvex-sand.vercel.app' },
+  { no: '08', slug: 'vitalora', name: 'VITALORA', kind: 'Healthcare', url: 'https://vitalora-jade.vercel.app' },
+  { no: '09', slug: 'oblivion', name: 'OBLIVION', kind: 'Gaming & esports', url: 'https://oblivion-bay.vercel.app' },
+  { no: '10', slug: 'ambertide', name: 'AMBERTIDE', kind: 'Music festival', url: 'https://ambertide.vercel.app' },
+]
 
 // The three core services. `short` is the name used in the footer and the contact form.
 export const services = [
