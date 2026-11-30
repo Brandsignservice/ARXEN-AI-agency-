@@ -93,14 +93,28 @@ h1 em, h2 em { font-style: normal; color: var(--green); }
 .nav-shell { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(210, 230, 218, .12); transition: height .5s var(--ease), border-color .4s ease; }
 .is-scrolled .nav-shell { height: 68px; border-color: transparent; }
 
-.brand-mark { display: inline-flex; align-items: center; height: 58px; }
-.brand-mark img { display: block; height: 46px; width: auto; transition: height .5s var(--ease); } /* preserve original aspect ratio */
-.is-scrolled .brand-mark img { height: 38px; }
-.brand-mark.is-footer { height: 68px; }
-.brand-mark.is-footer img { height: 52px; }
-.brand-mark.is-compact img { height: 40px; }
-.brand-text { font: 500 21px var(--display); letter-spacing: .3em; color: var(--ink); }
-.is-footer .brand-text { font-size: 26px; }
+.brand-mark { display: inline-flex; align-items: center; gap: 13px; color: var(--ink); }
+.brand-symbol { height: 38px; transition: height .5s var(--ease); }
+.brand-type { display: flex; flex-direction: column; gap: 6px; }
+.brand-word { display: block; height: 15px; width: auto; transition: height .5s var(--ease); }
+.brand-sub { color: var(--soft); font: 500 7px/1 var(--mono); letter-spacing: .44em; text-transform: uppercase; white-space: nowrap; }
+.is-scrolled .brand-symbol { height: 32px; }
+.is-scrolled .brand-word { height: 13px; }
+.brand-mark.is-footer { gap: 16px; }
+.brand-mark.is-footer .brand-symbol { height: 46px; }
+.brand-mark.is-footer .brand-word { height: 18px; }
+.brand-mark.is-footer .brand-sub { font-size: 8px; }
+
+/* The mark itself (LogoMark.jsx). */
+.mark { display: block; width: auto; overflow: visible; }
+.mark-link { fill: none; stroke: currentColor; stroke-linecap: round; }
+.mark-node { fill: currentColor; }
+.mark-core { fill: var(--green); opacity: 0; transition: opacity .4s ease; }
+a:hover > .mark .mark-core { opacity: 1; }
+.mark.is-animated .mark-link { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--ease) calc(var(--step) * 170ms + 150ms); }
+.mark.is-animated .mark-node { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform .7s var(--ease) calc(var(--step) * 170ms); }
+.mark.is-animated.is-drawn .mark-link { stroke-dashoffset: 0; }
+.mark.is-animated.is-drawn .mark-node { transform: none; }
 
 .desktop-nav { display: flex; gap: 40px; margin-left: auto; margin-right: 56px; }
 .desktop-nav a { position: relative; padding: 8px 0; font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--soft); transition: color .25s ease; }
@@ -357,7 +371,6 @@ h1 { margin-top: 30px; font: 300 clamp(58px, 7.4vw, 114px)/.96 var(--display); l
 @media (max-width: 500px) {
   :root { --shell: calc(100% - 40px); }
   .mobile-menu { padding-inline: 20px; }
-  .brand-mark img { height: 40px; }
   h1 { font-size: clamp(52px, 15.6vw, 76px); }
   h2 { font-size: clamp(42px, 12.6vw, 54px); }
   .contact h2 { font-size: clamp(42px, 12.6vw, 54px); }

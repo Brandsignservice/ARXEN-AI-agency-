@@ -1,53 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
-  
-  <g id="arxen-mark" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Outer Link Plates Left -->
-    <path d="M 120 36 L 72 96" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    <path d="M 72 96 L 44 148" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    <path d="M 44 148 L 66 190" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    
-    <!-- Inner Link Plates Left -->
-    <path d="M 66 190 L 96 148" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-    <path d="M 96 148 L 82 100" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-
-    <!-- Outer Link Plates Right (Mirrored) -->
-    <path d="M 120 36 L 168 96" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    <path d="M 168 96 L 196 148" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    <path d="M 196 148 L 174 190" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-    
-    <!-- Inner Link Plates Right -->
-    <path d="M 174 190 L 144 148" stroke="#ffffff" stroke-width="16" stroke-linecap="round"/>
-    <path d="M 144 148 L 158 100" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-
-    <!-- Left Joints (Pivot Bosses & Holes) -->
-    <circle cx="72" cy="96" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="72" cy="96" r="5" fill="#080a0a"/>
-
-    <circle cx="44" cy="148" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="44" cy="148" r="5" fill="#080a0a"/>
-
-    <circle cx="66" cy="190" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="66" cy="190" r="5" fill="#080a0a"/>
-
-    <circle cx="96" cy="148" r="12" fill="#080a0a" stroke="#ffffff" stroke-width="5"/>
-    <circle cx="96" cy="148" r="4.5" fill="#080a0a"/>
-
-    <!-- Right Joints (Pivot Bosses & Holes) -->
-    <circle cx="168" cy="96" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="168" cy="96" r="5" fill="#080a0a"/>
-
-    <circle cx="196" cy="148" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="196" cy="148" r="5" fill="#080a0a"/>
-
-    <circle cx="174" cy="190" r="14" fill="#080a0a" stroke="#ffffff" stroke-width="5.5"/>
-    <circle cx="174" cy="190" r="5" fill="#080a0a"/>
-
-    <circle cx="144" cy="148" r="12" fill="#080a0a" stroke="#ffffff" stroke-width="5"/>
-    <circle cx="144" cy="148" r="4.5" fill="#080a0a"/>
-
-    <!-- Apex Main Joint Pivot -->
-    <circle cx="120" cy="36" r="17" fill="#080a0a" stroke="#ffffff" stroke-width="6"/>
-    <circle cx="120" cy="36" r="7.5" fill="#92fb9e" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="120" cy="36" r="2.5" fill="#080a0a"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 670" width="720" height="670" fill="none">
+  <!-- ARXEN mark, traced from the official artwork -->
+  <defs>
+    <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="670">
+      <rect width="720" height="670" fill="#fff"/>
+      <circle cx="360" cy="72" r="25.4" fill="#000"/>
+      <circle cx="218.5" cy="271" r="21.4" fill="#000"/>
+      <circle cx="501.5" cy="271" r="21.4" fill="#000"/>
+      <circle cx="360" cy="327.5" r="21.4" fill="#000"/>
+      <circle cx="61.5" cy="539.5" r="21.3" fill="#000"/>
+      <circle cx="658.5" cy="539.5" r="21.3" fill="#000"/>
+      <circle cx="154" cy="607.5" r="19.7" fill="#000"/>
+      <circle cx="566" cy="607.5" r="19.7" fill="#000"/>
+    </mask>
+  </defs>
+    <g mask="url(#holes)" stroke="#ffffff" stroke-linecap="round">
+      <path d="M356.4 69.5 L217.8 270.5 M363.6 69.5 L502.2 270.5" stroke-width="49.6"/>
+      <path d="M223.7 274 L53.7 535 M496.3 274 L666.3 535" stroke-width="47.8"/>
+      <path d="M352.8 322.2 L149 603.8 M367.2 322.2 L571 603.8" stroke-width="50.9"/>
+      <path d="M58.2 544 L150.4 612.3 M661.8 544 L569.6 612.3" stroke-width="31.7"/>
+      <g fill="#ffffff" stroke="none">
+        <circle cx="360" cy="72" r="56.8"/>
+        <circle cx="218.5" cy="271" r="47"/>
+        <circle cx="501.5" cy="271" r="47"/>
+        <circle cx="360" cy="327.5" r="47.2"/>
+        <circle cx="61.5" cy="539.5" r="47"/>
+        <circle cx="658.5" cy="539.5" r="47"/>
+        <circle cx="154" cy="607.5" r="46"/>
+        <circle cx="566" cy="607.5" r="46"/>
+      </g>
+    </g>
 </svg>

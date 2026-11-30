@@ -1,24 +1,26 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { hasFinePointer, prefersReducedMotion, useInView, useIntro, useScramble } from '../hooks'
 import { Link } from '../router'
+import LogoMark from './LogoMark'
 import SignalField from './SignalField'
 
-// Official ARXEN asset — used exactly as uploaded, never redrawn.
-const LOGO_SOURCES = ['/assets/logos/logo-wordmark-white.svg', '/assets/logos/logo-wordmark-white.png']
-
+// The ARXEN lockup: the mark (inline SVG, see LogoMark) beside the wordmark lettering.
 export function Logo({ compact = false, footer = false, onClick }) {
-  // Try the SVG, then the PNG; plain text only if neither file can be loaded.
-  const [attempt, setAttempt] = useState(0)
-  const missing = attempt >= LOGO_SOURCES.length
   const className = `brand-mark ${compact ? 'is-compact' : ''} ${footer ? 'is-footer' : ''}`
   return (
     <Link className={className} href="/" aria-label="ARXEN home" onClick={onClick}>
-      {missing ? (
-        <span className="brand-text">ARXEN</span>
-      ) : (
-        <img src={LOGO_SOURCES[attempt]} alt="ARXEN AI Systems" onError={() => setAttempt((n) => n + 1)} />
-      )}
+      <LogoMark className="brand-symbol" animate={!footer} />
+      <span className="brand-type" aria-hidden="true">
+        <svg className="brand-word" viewBox="5 17 293 62" fill="currentColor">
+          <path d="M60 78 L48 78 L42 60 L24 60 L18 78 L6 78 L27 18 L39 18 Z M33 31 L27 50 L39 50 Z" />
+          <path d="M68 18 L98 18 C111 18 119 25 119 36 C119 44 113 50 105 53 L122 78 L108 78 L93 55 L80 55 L80 78 L68 78 Z M80 28 L80 45 L97 45 C104 45 107 42 107 36.5 C107 31 104 28 97 28 Z" />
+          <path d="M130 18 L144 18 L158 45 L172 18 L186 18 L166 48 L187 78 L173 78 L158 52 L143 78 L129 78 L150 48 Z" />
+          <path d="M198 18 L235 18 L235 28 L210 28 L210 42 L232 42 L232 52 L210 52 L210 68 L236 68 L236 78 L198 78 Z" />
+          <path d="M248 18 L260 18 L285 57 L285 18 L297 18 L297 78 L285 78 L260 39 L260 78 L248 78 Z" />
+        </svg>
+        <span className="brand-sub">AI Systems</span>
+      </span>
     </Link>
   )
 }
