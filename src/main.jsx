@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Navbar from './components/Navbar'
 import { Footer } from './components/Shared'
-import { AboutPage, ApproachPage, ContactPage, Home, IntelligencePage, NotFound, ServicesPage } from './pages/pages'
+import { AboutPage, ApproachPage, ContactPage, Home, NotFound, ServicesPage } from './pages/pages'
 import PayPage from './pages/PayPage'
 import { titles } from './content'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
@@ -13,7 +13,7 @@ const pages = {
   '/': Home,
   '/services': ServicesPage,
   '/approach': ApproachPage,
-  '/intelligence': IntelligencePage,
+  '/intelligence': ApproachPage, // old address, redirected below
   '/about': AboutPage,
   '/contact': ContactPage,
   '/pay': PayPage,
@@ -48,7 +48,7 @@ function CursorGlow() {
 }
 
 function App() {
-  const { path, leaving } = useRouter()
+  const { path, leaving, replace } = useRouter()
 
   // Hold the first intro until the web fonts are in, so the headline doesn't reflow mid-reveal.
   const [ready, setReady] = useState(false)
@@ -67,6 +67,11 @@ function App() {
   useEffect(() => {
     document.title = titles[path] ?? 'Page not found — ARXEN'
   }, [path])
+
+  // Intelligence used to be its own page; it is now the second half of Approach.
+  useEffect(() => {
+    if (path === '/intelligence') replace('/approach#difference')
+  }, [path, replace])
 
   const Page = pages[path] ?? NotFound
   const bare = path === '/pay' // the payment page has its own minimal header and footer

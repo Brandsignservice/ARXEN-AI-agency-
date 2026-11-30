@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { points } from '../content'
 import { clamp, prefersReducedMotion, useScrollFrame } from '../hooks'
-import { ArrowLink, Eyebrow, Reveal } from './ui'
+import { ArrowLink, Eyebrow, Lines, Reveal } from './ui'
 
 const sentences = ['Most organizations are asking AI to do more.', 'We ask it to see more.']
 
@@ -47,18 +47,22 @@ export function StatementBand() {
         <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
         <Statement />
         <Reveal delay={120}>
-          <ArrowLink href="/intelligence">What sets us apart</ArrowLink>
+          <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>
         </Reveal>
       </div>
     </section>
   )
 }
 
-/** Intelligence page body. */
+/** Second half of the Approach page: what makes the work different. */
 export default function Intelligence() {
   return (
-    <section className="intelligence section-pad">
+    <section className="intelligence section-pad" id="difference">
       <div className="section-shell">
+        <div className="intel-head">
+          <Eyebrow number="03">THE DIFFERENCE</Eyebrow>
+          <Lines lines={['Built for the', <em key="e">edge.</em>]} />
+        </div>
         <div className="intel-grid">
           <Statement />
           <div className="intel-points">

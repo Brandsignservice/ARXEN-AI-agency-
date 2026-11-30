@@ -3,6 +3,7 @@
 export const EMAIL = 'arxenaiservices@gmail.com'
 
 export const SOCIAL = {
+  whatsapp: { label: 'WhatsApp', handle: '+880 1912 504891', href: 'https://wa.me/8801912504891' },
   instagram: { label: 'Instagram', handle: '@arxenai', href: 'https://www.instagram.com/arxenai' },
   linkedin: { label: 'LinkedIn', handle: 'Rifat Kai • ARXEN AI', href: 'https://www.linkedin.com/in/rifat-kai-50a211390' },
 }
@@ -21,7 +22,6 @@ export const PAY = {
 export const navLinks = [
   { href: '/services', label: 'Services' },
   { href: '/approach', label: 'Approach' },
-  { href: '/intelligence', label: 'Intelligence' },
   { href: '/about', label: 'About' },
   { href: '/pay', label: 'Pay' },
 ]
@@ -31,7 +31,6 @@ export const titles = {
   '/': 'ARXEN — AI Systems',
   '/services': 'Services — ARXEN',
   '/approach': 'Approach — ARXEN',
-  '/intelligence': 'Intelligence — ARXEN',
   '/about': 'About — ARXEN',
   '/contact': 'Contact — ARXEN',
   '/pay': 'Pay — ARXEN',

@@ -7,7 +7,7 @@ import Services, { ServiceRows } from '../components/Services'
 import Approach, { ApproachDetail } from '../components/Approach'
 import Intelligence, { StatementBand } from '../components/Intelligence'
 import { CopyEmail, CtaBand } from '../components/Shared'
-import { ArrowLink, Eyebrow, InstagramIcon, LinkedInIcon, PageHero, PrimaryButton, Reveal } from '../components/ui'
+import { ArrowLink, Eyebrow, LinkedInIcon, PageHero, PrimaryButton, Reveal, WhatsAppIcon } from '../components/ui'
 
 export function Home({ ready }) {
   return (
@@ -50,22 +50,6 @@ export function ApproachPage({ ready }) {
         lede="The most powerful technology disappears into the work. We pair deep technical craft with a clear-eyed view of your business to build intelligence that feels inevitable."
       />
       <ApproachDetail />
-      <CtaBand />
-    </>
-  )
-}
-
-export function IntelligencePage({ ready }) {
-  return (
-    <>
-      <PageHero
-        ready={ready}
-        number="03"
-        label="THE DIFFERENCE"
-        form="wave"
-        lines={['Built for the', <em key="e">edge.</em>]}
-        lede="Purpose-built systems, designed into the architecture and tuned to your world, your workflows, and your decisions."
-      />
       <Intelligence />
       <CtaBand />
     </>
@@ -77,7 +61,7 @@ export function AboutPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="04"
+        number="03"
         label="ABOUT ARXEN"
         form="sphere"
         lines={['Infrastructure', <em key="i">for intelligence.</em>]}
@@ -111,7 +95,7 @@ export function AboutPage({ ready }) {
           <Reveal className="about-links">
             <ArrowLink href="/services">What we build</ArrowLink>
             <ArrowLink href="/approach">How we work</ArrowLink>
-            <ArrowLink href="/intelligence">What sets us apart</ArrowLink>
+            <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>
           </Reveal>
         </div>
       </section>
@@ -231,7 +215,7 @@ export function ContactPage({ ready }) {
               ))}
             </ol>
             <Reveal className="social-cards" delay={120}>
-              <SocialCard channel={SOCIAL.instagram} icon={<InstagramIcon size={18} />} />
+              <SocialCard channel={SOCIAL.whatsapp} icon={<WhatsAppIcon size={18} />} />
               <SocialCard channel={SOCIAL.linkedin} icon={<LinkedInIcon size={18} />} />
             </Reveal>
             <Reveal delay={180}>
