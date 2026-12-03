@@ -11,7 +11,7 @@ export const SOCIAL = {
 // Client payments (the /pay page). The checkout link must point at a Polar
 // product priced as "Pay what you want", so the client can choose the amount.
 export const PAY = {
-  checkoutUrl: 'https://buy.polar.sh/polar_cl_MJ8qsc4Sn3S15NkFuvwWcZdMFW33b9ACmH8NZ4JPb9i',
+  checkoutUrl: 'https://buy.polar.sh/polar_cl_qj12ZnqYtbVZXDmGHqFHwrspHrP9BoMXtSw9r25VBxe',
   currency: 'USD', // must match the currency of the Polar product
   symbol: '$',
   min: 1,
