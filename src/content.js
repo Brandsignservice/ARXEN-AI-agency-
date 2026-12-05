@@ -58,8 +58,8 @@ export const services = [
   {
     no: '01',
     key: 'build',
-    title: ['AI Website and', 'App Development'],
-    short: 'AI Website and App Development',
+    title: ['Website and', 'App Development'],
+    short: 'Website and App Development',
     copy: 'We architect and build bespoke, high-performance web and mobile applications with native artificial intelligence capabilities engineered into the foundation.',
     features: [
       'Custom AI web applications & SaaS platforms',
@@ -135,7 +135,7 @@ export const nextSteps = [
 ]
 
 export const ticker = [
-  'AI websites and apps',
+  'Websites and apps',
   'Automation with n8n, Make.com and Zapier',
   'AI agents and chatbots',
   'Infrastructure for intelligence',
