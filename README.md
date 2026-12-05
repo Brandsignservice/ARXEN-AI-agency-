@@ -3,7 +3,7 @@
 Infrastructure for intelligence.
 
 ## Core Services
-1. **AI Website and App Development** — Custom web & mobile applications, AI-native SaaS, full-stack architectures.
+1. **Website and App Development** — Custom web & mobile applications, AI-native SaaS, full-stack architectures.
 2. **AI Automation** — Automated client workflows using **n8n**, **Make.com**, and **Zapier**.
 3. **AI Agents and Chatbots** — Autonomous task execution agents, 24/7 intelligent chatbots, knowledge retrieval systems.
 

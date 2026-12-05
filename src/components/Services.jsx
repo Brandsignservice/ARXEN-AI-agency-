@@ -1,8 +1,8 @@
 import React from 'react'
-import { Bot, Check, Globe, Workflow } from 'lucide-react'
-import { services } from '../content'
+import { Bot, Globe, MessageCircle, Workflow } from 'lucide-react'
+import { services, whatsappLink } from '../content'
 import { Link } from '../router'
-import { ArrowLink, Eyebrow, Lines, Reveal, SwapArrow } from './ui'
+import { Eyebrow, Lines, Reveal, SwapArrow } from './ui'
 
 // --- Small looping diagrams, one per service ------------------------------
 
@@ -160,12 +160,21 @@ export function ServiceRows() {
                 <Reveal as="ul" className="row-covers" delay={200}>
                   {service.features.map((item) => (
                     <li key={item}>
-                      <Check size={14} strokeWidth={1.8} /> {item}
+                      <span className="diamond" aria-hidden="true" />
+                      {item}
                     </li>
                   ))}
                 </Reveal>
                 <Reveal delay={280}>
-                  <ArrowLink href={`/contact?service=${service.key}`}>Inquire about this service</ArrowLink>
+                  <a
+                    className="wa-button"
+                    href={whatsappLink(`Hi ARXEN, I'm interested in ${service.short}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MessageCircle size={17} strokeWidth={1.6} />
+                    WhatsApp us
+                  </a>
                 </Reveal>
               </div>
             </article>
