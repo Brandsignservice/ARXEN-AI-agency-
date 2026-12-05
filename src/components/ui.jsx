@@ -122,7 +122,7 @@ export function PrimaryButton({ href, children }) {
 
 export function ArrowLink({ href, children, className = '' }) {
   return (
-    <Link className={`text-link green-link ${className}`} href={href}>
+    <Link className={`text-link accent-link ${className}`} href={href}>
       {children} <SwapArrow size={16} />
     </Link>
   )
