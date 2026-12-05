@@ -110,9 +110,10 @@ export function SwapArrow({ size = 17 }) {
 export function PrimaryButton({ href, children }) {
   // Site pages go through the router; mailto: and other URLs stay plain links.
   const Tag = href.startsWith('/') ? Link : 'a'
+  const external = /^https?:/.test(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {}
   return (
     <Magnetic>
-      <Tag className="button button-primary" href={href}>
+      <Tag className="button button-primary" href={href} {...external}>
         <span>{children}</span>
         <SwapArrow />
       </Tag>

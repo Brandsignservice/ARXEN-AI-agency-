@@ -1,13 +1,13 @@
 import React, { useState } from 'react'
 import { ArrowUpRight, Send } from 'lucide-react'
-import { EMAIL, SOCIAL, beliefs, facts, nextSteps, projects, services } from '../content'
+import { EMAIL, SOCIAL, beliefs, facts, nextSteps, projects, services, whatsappLink } from '../content'
 import { Link } from '../router'
 import Hero from '../components/Hero'
 import ProjectsTeaser, { ProjectGrid } from '../components/Projects'
 import Services, { ServiceRows } from '../components/Services'
 import Approach, { ApproachDetail } from '../components/Approach'
 import Intelligence, { StatementBand } from '../components/Intelligence'
-import { CopyEmail, CtaBand } from '../components/Shared'
+import { CtaBand, EmailLink } from '../components/Shared'
 import { ArrowLink, Eyebrow, LinkedInIcon, PageHero, PrimaryButton, Reveal, WhatsAppIcon } from '../components/ui'
 
 export function Home({ ready }) {
@@ -211,8 +211,8 @@ export function ContactPage({ ready }) {
         lede="Tell us where you want to go. Whether you need a full-scale AI application, end-to-end workflow automation, or custom conversational AI agents, we'll architect the exact system."
       >
         <div className="contact-actions">
-          <PrimaryButton href={`mailto:${EMAIL}`}>Email us</PrimaryButton>
-          <CopyEmail />
+          <PrimaryButton href={whatsappLink("Hi ARXEN, I'd like to talk about a project.")}>WhatsApp us</PrimaryButton>
+          <EmailLink />
         </div>
       </PageHero>
       <section className="next section-pad">

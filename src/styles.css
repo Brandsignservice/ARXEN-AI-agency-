@@ -289,8 +289,10 @@ h1 { margin-top: 30px; font: 300 clamp(58px, 7.4vw, 114px)/.96 var(--display); l
 .contact-side { padding-bottom: 10px; }
 .contact-side p { max-width: 380px; margin-bottom: 32px; color: var(--soft); font-size: 17px; line-height: 1.65; }
 .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; }
-.copy-email { display: inline-flex; align-items: center; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(var(--accent-rgb), .28); color: var(--soft); font: 12px var(--mono); letter-spacing: .08em; transition: color .25s ease, border-color .25s ease; }
+.copy-email { display: inline-flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(var(--accent-rgb), .28); color: var(--soft); font: 12px var(--mono); letter-spacing: .08em; transition: color .25s ease, border-color .25s ease; }
 .copy-email:hover, .copy-email.is-copied { color: var(--accent); border-color: var(--accent); }
+.copy-email a, .copy-email button { color: inherit; transition: color .25s ease; }
+.copy-email button { display: grid; place-items: center; margin: -6px -6px -6px 0; padding: 6px; }
 
 /* ---------- Footer ---------- */
 
@@ -316,12 +318,12 @@ h1 { margin-top: 30px; font: 300 clamp(58px, 7.4vw, 114px)/.96 var(--display); l
 @media (max-width: 900px) {
   :root { --shell: min(100% - 48px, 680px); --nav-h: 76px; --ticker-h: 50px; }
   .desktop-nav, .nav-cta { display: none; }
-  .menu-trigger { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--accent); }
+  .menu-trigger { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--ink); }
 
   .mobile-menu { display: flex; flex-direction: column; position: fixed; z-index: 55; inset: 0; padding: 0 24px 40px; background: var(--bg-2); visibility: hidden; clip-path: circle(0 at calc(100% - 36px) 38px); transition: clip-path .75s var(--ease), visibility 0s linear .75s; }
   .mobile-menu.is-open { visibility: visible; clip-path: circle(150% at calc(100% - 36px) 38px); transition: clip-path .9s var(--ease), visibility 0s; }
   .mobile-menu-head { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); border-bottom: 1px solid var(--line); }
-  .mobile-menu-head button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--accent); }
+  .mobile-menu-head button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; color: var(--ink); }
   .mobile-menu nav { display: flex; flex-direction: column; padding-top: 26px; }
   .mobile-menu nav a { display: flex; align-items: baseline; justify-content: space-between; padding: 22px 0; border-bottom: 1px solid var(--line); font: 300 34px var(--display); letter-spacing: -.04em; }
   .mobile-menu nav a small { color: var(--accent); font: 11px var(--mono); letter-spacing: .1em; }
@@ -420,8 +422,11 @@ h1 { margin-top: 30px; font: 300 clamp(58px, 7.4vw, 114px)/.96 var(--display); l
 .row-body h2 { margin-top: 20px; font-size: clamp(40px, 4.4vw, 66px); }
 .row-body > p { max-width: 450px; margin-top: 26px; color: var(--soft); font-size: 17px; line-height: 1.65; }
 .row-covers { max-width: 470px; margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.row-covers li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.55; }
-.row-covers svg { flex: none; color: var(--accent); transform: translateY(2px); }
+.row-covers li { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.55; }
+.row-covers .diamond { flex: none; width: 7px; height: 7px; margin: 8px 2px 0; background: var(--accent); transform: rotate(45deg); }
+/* WhatsApp button under each service: orange outline, no fill; on hover it lifts, goes black and drops the outline. */
+.wa-button { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; padding: 15px 22px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; transition: transform .45s var(--ease), background .3s ease, border-color .3s ease, box-shadow .45s ease; }
+.wa-button:hover, .wa-button:focus-visible { transform: translateY(-4px); background: #000; border-color: transparent; box-shadow: 0 16px 32px -14px rgba(var(--accent-rgb), .55); }
 .row-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 0; padding: 0; list-style: none; }
 .row-tags li { padding: 6px 10px; border: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .row-body .accent-link { margin-top: 34px; }

@@ -4,7 +4,8 @@ import { EMAIL, SOCIAL } from '../content'
 import { Link } from '../router'
 import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal, WhatsAppIcon } from './ui'
 
-export function CopyEmail() {
+/** The email address: tapping it opens the email app; the icon beside it copies the address. */
+export function EmailLink() {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
     try {
@@ -16,10 +17,12 @@ export function CopyEmail() {
     }
   }
   return (
-    <button className={`copy-email ${copied ? 'is-copied' : ''}`} onClick={copy} aria-label={`Copy ${EMAIL} to clipboard`}>
-      <span>{copied ? 'Copied to clipboard' : EMAIL}</span>
-      {copied ? <Check size={14} /> : <Copy size={14} />}
-    </button>
+    <span className={`copy-email ${copied ? 'is-copied' : ''}`}>
+      <a href={`mailto:${EMAIL}`}>{copied ? 'Copied to clipboard' : EMAIL}</a>
+      <button type="button" onClick={copy} aria-label={`Copy ${EMAIL} to clipboard`}>
+        {copied ? <Check size={14} /> : <Copy size={14} />}
+      </button>
+    </span>
   )
 }
 
@@ -43,7 +46,7 @@ export function CtaBand() {
           <Reveal as="p">Tell us where you want to go. We'll help you figure out what it takes to get there.</Reveal>
           <Reveal className="contact-actions" delay={120}>
             <PrimaryButton href="/contact">Start a conversation</PrimaryButton>
-            <CopyEmail />
+            <EmailLink />
           </Reveal>
         </div>
       </div>

@@ -19,6 +19,9 @@ export const PAY = {
 }
 
 // Pages shown in the navigation, in order.
+/** WhatsApp chat link that opens with `text` already typed in. */
+export const whatsappLink = (text) => `${SOCIAL.whatsapp.href}?text=${encodeURIComponent(text)}`
+
 export const navLinks = [
   { href: '/about', label: 'About' },
   { href: '/projects', label: 'Projects' },
