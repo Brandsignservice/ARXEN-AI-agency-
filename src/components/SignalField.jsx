@@ -8,8 +8,8 @@ import { prefersReducedMotion } from '../hooks'
 const TAU = Math.PI * 2
 const CAMERA = 3.4
 const HOLD = 5.5 // seconds a form rests before the next morph
-const GREEN = '#92fb9e'
-const BRIGHT = '#eafff0'
+const ACCENT = '#ff8a3d'
+const BRIGHT = '#fff1e6'
 
 function seeded(seed) {
   let s = seed
@@ -210,12 +210,12 @@ export default function SignalField({ onForm, only, page = false }) {
           else ctx.lineTo(x, y)
         }
         ctx.globalAlpha = 0.13 * intro
-        ctx.strokeStyle = GREEN
+        ctx.strokeStyle = ACCENT
         ctx.stroke()
 
         const [mx, my, mz] = project(time * ring.speed + ring.offset)
         const near = Math.min(1, Math.max(0.25, 0.6 - mz * 0.3))
-        ctx.fillStyle = GREEN
+        ctx.fillStyle = ACCENT
         ctx.globalAlpha = 0.16 * near * intro
         ctx.beginPath()
         ctx.arc(mx, my, 8, 0, TAU)
@@ -234,7 +234,7 @@ export default function SignalField({ onForm, only, page = false }) {
       const reach = 130
       const { delay, phase } = forms
       let bright = false
-      ctx.fillStyle = GREEN
+      ctx.fillStyle = ACCENT
 
       for (let i = 0; i < count; i++) {
         const j = i * 3
@@ -285,7 +285,7 @@ export default function SignalField({ onForm, only, page = false }) {
         const wantBright = glow > 0.45
         if (wantBright !== bright) {
           bright = wantBright
-          ctx.fillStyle = bright ? BRIGHT : GREEN
+          ctx.fillStyle = bright ? BRIGHT : ACCENT
         }
         ctx.globalAlpha = alpha
         ctx.fillRect(px - size / 2, py - size / 2, size, size)
