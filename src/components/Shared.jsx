@@ -30,7 +30,6 @@ export function EmailLink() {
 export function CtaBand() {
   return (
     <section className="contact section-pad">
-      <div className="contact-glow" aria-hidden="true" />
       <div className="contact-rings" aria-hidden="true">
         <i />
         <i />
