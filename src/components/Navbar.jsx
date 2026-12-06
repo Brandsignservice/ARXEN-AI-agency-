@@ -59,7 +59,7 @@ export default function Navbar({ ready }) {
             ))}
           </nav>
           <a className="nav-cta" href={CONVERSATION_URL} target="_blank" rel="noopener noreferrer">
-            Start a conversation <SwapArrow size={15} />
+            WhatsApp us <SwapArrow size={15} />
           </a>
           <button className="menu-trigger" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
             <Menu size={23} />
@@ -82,7 +82,7 @@ export default function Navbar({ ready }) {
           ))}
         </nav>
         <a className="mobile-menu-contact" href={CONVERSATION_URL} target="_blank" rel="noopener noreferrer" onClick={close} style={{ '--i': navLinks.length }}>
-          Start a conversation <ArrowUpRight size={16} />
+          WhatsApp us <ArrowUpRight size={16} />
         </a>
       </div>
     </>

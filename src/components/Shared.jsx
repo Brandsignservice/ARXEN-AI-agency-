@@ -44,7 +44,7 @@ export function CtaBand() {
         <div className="contact-side">
           <Reveal as="p">Tell us where you want to go. We'll help you figure out what it takes to get there.</Reveal>
           <Reveal className="contact-actions" delay={120}>
-            <PrimaryButton href={CONVERSATION_URL}>Start a conversation</PrimaryButton>
+            <PrimaryButton href={CONVERSATION_URL}>WhatsApp us</PrimaryButton>
             <EmailLink />
           </Reveal>
         </div>

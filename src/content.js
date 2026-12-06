@@ -22,8 +22,8 @@ export const PAY = {
 /** WhatsApp chat link that opens with `text` already typed in. */
 export const whatsappLink = (text) => `${SOCIAL.whatsapp.href}?text=${encodeURIComponent(text)}`
 
-/** Where every "Start a conversation" button leads. */
-export const CONVERSATION_URL = whatsappLink("Hi ARXEN, I'd like to start a conversation about a project.")
+/** Where the main "WhatsApp us" buttons (navigation and the closing band) lead. */
+export const CONVERSATION_URL = whatsappLink("Hi ARXEN, I'd like to talk about a project.")
 
 export const navLinks = [
   { href: '/about', label: 'About' },
