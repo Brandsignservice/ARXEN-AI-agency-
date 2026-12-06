@@ -44,7 +44,7 @@ export function StatementBand() {
   return (
     <section className="intelligence statement-band section-pad">
       <div className="section-shell">
-        <Eyebrow number="04">THE DIFFERENCE</Eyebrow>
+        <Eyebrow>THE DIFFERENCE</Eyebrow>
         <Statement />
         <Reveal delay={120}>
           <ArrowLink href="/approach#difference">What sets us apart</ArrowLink>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Check, ChevronRight, Copy } from 'lucide-react'
-import { EMAIL, SOCIAL } from '../content'
+import { CONVERSATION_URL, EMAIL, SOCIAL } from '../content'
 import { Link } from '../router'
 import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal, WhatsAppIcon } from './ui'
 
@@ -44,7 +44,7 @@ export function CtaBand() {
         <div className="contact-side">
           <Reveal as="p">Tell us where you want to go. We'll help you figure out what it takes to get there.</Reveal>
           <Reveal className="contact-actions" delay={120}>
-            <PrimaryButton href="/contact">Start a conversation</PrimaryButton>
+            <PrimaryButton href={CONVERSATION_URL}>Start a conversation</PrimaryButton>
             <EmailLink />
           </Reveal>
         </div>
