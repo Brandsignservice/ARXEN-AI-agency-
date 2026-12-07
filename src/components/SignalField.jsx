@@ -89,7 +89,7 @@ export default function SignalField({ onForm, only, page = false }) {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
     // Same accent as the rest of the site (styles.css --accent).
-    const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#3ddc84'
+    const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22c55e'
     const reduce = prefersReducedMotion()
     const compact = window.matchMedia('(max-width: 900px)')
 
