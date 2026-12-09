@@ -1,9 +1,10 @@
 import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { projects } from '../content'
+import { projectPath, projects } from '../content'
+import { Link } from '../router'
 import { ArrowLink, Eyebrow, Lines, Reveal } from './ui'
 
-/** One showcase tile: the site's front page on top, its name underneath. Opens the live site. */
+/** One showcase tile: the site's front page on top, its name underneath. Opens the project's own page; the pill opens the live site. */
 function ProjectCard({ project, index, columns = 2 }) {
   const track = (event) => {
     const rect = event.currentTarget.getBoundingClientRect()
@@ -12,24 +13,25 @@ function ProjectCard({ project, index, columns = 2 }) {
   }
   return (
     <Reveal as="li" className="project-cell" delay={(index % columns) * 120}>
-      <a className="project-card" href={project.url} target="_blank" rel="noopener noreferrer" onPointerMove={track}>
-        <div className="project-shot">
-          <img src={`/assets/projects/${project.slug}.webp`} alt={`Front page of the ${project.name} website`} width="1200" height="750" loading="lazy" decoding="async" />
-          <span className="project-visit">
-            Visit site <ArrowUpRight size={15} strokeWidth={1.6} />
-          </span>
-        </div>
-        <div className="project-name">
-          <span className="project-no">{project.no}</span>
-          <h3>{project.name}</h3>
-          <span className="project-kind">{project.kind}</span>
-        </div>
-      </a>
+      <article className="project-card" onPointerMove={track}>
+        <Link className="project-link" href={projectPath(project)}>
+          <div className="project-shot">
+            <img src={`/assets/projects/${project.slug}.webp`} alt={`Front page of the ${project.name} website`} width="1200" height="750" loading="lazy" decoding="async" />
+          </div>
+          <div className="project-name">
+            <span className="project-no">{project.no}</span>
+            <h3>{project.name}</h3>
+            <span className="project-kind">{project.kind}</span>
+          </div>
+        </Link>
+        <a className="project-visit" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit the live ${project.name} site`}>
+          Visit site <ArrowUpRight size={15} strokeWidth={1.6} />
+        </a>
+      </article>
     </Reveal>
   )
 }
 
-/** Projects page: every project in a two-column showcase. */
 export function ProjectGrid() {
   return (
     <section className="projects section-pad">

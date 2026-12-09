@@ -1,8 +1,8 @@
 import React from 'react'
 import { Bot, Globe, MessageCircle, Workflow } from 'lucide-react'
-import { services, whatsappLink } from '../content'
+import { servicePath, services, whatsappLink } from '../content'
 import { Link } from '../router'
-import { Eyebrow, Lines, Reveal, SwapArrow } from './ui'
+import { ArrowLink, Eyebrow, Lines, Reveal, SwapArrow } from './ui'
 
 // --- Small looping diagrams, one per service ------------------------------
 
@@ -92,7 +92,9 @@ function BuildViz() {
 }
 
 const visuals = { build: BuildViz, automation: FlowViz, agents: AgentsViz }
+export { visuals as serviceVisuals }
 const icons = { build: Globe, automation: Workflow, agents: Bot }
+export { icons as serviceIcons }
 
 function ServiceCard({ service, index }) {
   const Viz = visuals[service.key]
@@ -119,7 +121,7 @@ function ServiceCard({ service, index }) {
             {service.title[1]}
           </h3>
           <p>{service.copy}</p>
-          <Link className="card-link" href="/services">
+          <Link className="card-link" href={servicePath(service)}>
             Explore this service <SwapArrow size={16} />
           </Link>
         </div>
@@ -165,7 +167,7 @@ export function ServiceRows() {
                     </li>
                   ))}
                 </Reveal>
-                <Reveal delay={280}>
+                <Reveal className="row-actions" delay={280}>
                   <a
                     className="wa-button"
                     href={whatsappLink(`Hi ARTAXEN, I'm interested in ${service.short}.`)}
@@ -175,6 +177,7 @@ export function ServiceRows() {
                     <MessageCircle size={17} strokeWidth={1.6} />
                     WhatsApp us
                   </a>
+                  <ArrowLink href={servicePath(service)}>Service details</ArrowLink>
                 </Reveal>
               </div>
             </article>

@@ -2,6 +2,8 @@
 //  - in the browser (main.jsx) to update the <head> as the visitor moves between pages
 //  - at build time (scripts/seo-build.mjs) to write one HTML file per page, the sitemap and robots.txt
 // Keep it free of JSX and browser APIs so Node can import it too.
+import { projects, projectPath } from './data/projects.mjs'
+import { services, servicePath } from './data/services.mjs'
 
 export const SITE_URL = 'https://artaxen.com'
 export const SITE_NAME = 'ARTAXEN'
@@ -13,7 +15,7 @@ const SAME_AS = ['https://www.instagram.com/arxenai', 'https://www.linkedin.com/
 
 // `index: false` keeps a page out of search results and the sitemap.
 // `summary` is the plain-text content shown to crawlers that do not run JavaScript.
-export const pages = {
+const mainPages = {
   '/': {
     title: 'ARTAXEN — AI Systems Agency: Websites, Automation & AI Agents',
     description:
@@ -90,6 +92,55 @@ export const pages = {
   },
 }
 
+const serviceName = (service) => service.title.join(' ')
+const hostOf = (url) => new URL(url).host
+const titleCase = (text) => text.replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
+
+// One page per service: /services/<slug>.
+const servicePages = Object.fromEntries(
+  services.map((service) => [
+    servicePath(service),
+    {
+      label: serviceName(service),
+      title: service.seoTitle,
+      description: service.seoDescription,
+      heading: serviceName(service),
+      summary: [
+        service.lede,
+        service.copy,
+        `What is included: ${service.included.map((item) => `${item.title} — ${item.copy}`).join(' ')}`,
+        `How it works: ${service.steps.map((step, i) => `${i + 1}. ${step.title}. ${step.copy}`).join(' ')}`,
+        `Who it is for: ${service.audience.join('; ')}.`,
+        ...service.faqs.map((faq) => `${faq.q} ${faq.a}`),
+      ],
+      priority: '0.8',
+    },
+  ]),
+)
+
+// One page per project: /projects/<slug>.
+const projectPages = Object.fromEntries(
+  projects.map((project) => [
+    projectPath(project),
+    {
+      label: project.name,
+      title: `${project.name} — ${titleCase(project.kind)} Website Design | ARTAXEN`,
+      description: `${project.name}: ${project.summary[0].toLowerCase()}${project.summary.slice(1)} A concept project by ARTAXEN.`,
+      heading: `${project.name} — ${project.kind}`,
+      summary: [
+        project.summary,
+        ...project.overview,
+        `What we built: ${project.built.map((item) => `${item.title} — ${item.copy}`).join(' ')}`,
+        `Live site: ${hostOf(project.url)}`,
+      ],
+      image: `${SITE_URL}/assets/projects/${project.slug}.webp`,
+      priority: '0.6',
+    },
+  ]),
+)
+
+export const pages = { ...mainPages, ...servicePages, ...projectPages }
+
 export const notFound = {
   title: 'Page not found — ARTAXEN',
   description: 'The page you were looking for does not exist or has moved.',
@@ -123,11 +174,10 @@ export const organizationSchema = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Core services',
-    itemListElement: [
-      ['Website and App Development', 'Custom web and mobile applications with AI capabilities engineered into the foundation.'],
-      ['AI Automation Workflows', 'Automated pipelines built with n8n, Make.com and Zapier that connect tools, sync data and run operations.'],
-      ['AI Agents and Chatbots', 'Multi-agent systems and conversational chatbots trained on your data, working around the clock.'],
-    ].map(([name, description]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, description, url: `${SITE_URL}/services` } })),
+    itemListElement: services.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: serviceName(service), description: service.copy, url: SITE_URL + servicePath(service) },
+    })),
   },
 }
 
@@ -138,4 +188,79 @@ export const websiteSchema = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   publisher: { '@id': `${SITE_URL}/#organization` },
+}
+
+const crumbs = (...trail) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'], ...trail].map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: canonical(path),
+  })),
+})
+
+/** Structured data for a page: what it is, where it sits in the site, and its questions and answers. */
+export function schemasFor(path) {
+  if (path === '/') return [organizationSchema, websiteSchema]
+
+  const service = services.find((item) => servicePath(item) === path)
+  if (service) {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        '@id': `${canonical(path)}#service`,
+        name: serviceName(service),
+        serviceType: serviceName(service),
+        description: service.seoDescription,
+        url: canonical(path),
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: 'Worldwide',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${serviceName(service)}: what is included`,
+          itemListElement: service.included.map((item) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: item.title, description: item.copy },
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      },
+      crumbs(['Services', '/services'], [serviceName(service), path]),
+    ]
+  }
+
+  const project = projects.find((item) => projectPath(item) === path)
+  if (project) {
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        '@id': `${canonical(path)}#project`,
+        name: `${project.name} — ${project.kind} website`,
+        headline: `${project.name}: ${project.headline.join(' ')}`,
+        description: project.summary,
+        genre: project.kind,
+        url: canonical(path),
+        image: [project.slug, `${project.slug}-2`, `${project.slug}-3`].map((file) => `${SITE_URL}/assets/projects/${file}.webp`),
+        sameAs: project.url,
+        creator: { '@id': `${SITE_URL}/#organization` },
+      },
+      crumbs(['Projects', '/projects'], [project.name, path]),
+    ]
+  }
+
+  if (path === '/services') return [crumbs(['Services', path])]
+  if (path === '/projects') return [crumbs(['Projects', path])]
+  return []
 }

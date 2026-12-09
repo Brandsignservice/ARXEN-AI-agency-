@@ -33,66 +33,10 @@ export const navLinks = [
   { href: '/pay', label: 'Pay' },
 ]
 
-// Showcase on the Projects page, in this order. Each tile shows the image at
-// public/assets/projects/<slug>.webp (a 1200x750 capture of the site's front page).
-export const projects = [
-  { no: '01', slug: 'nexora', name: 'NEXORA', kind: 'Smartwatch launch', url: 'https://nexora-ashy-two.vercel.app' },
-  { no: '02', slug: 'velox', name: 'VELOX', kind: 'Hypercar', url: 'https://velox-zeta-five.vercel.app' },
-  { no: '03', slug: 'atelier', name: 'ATELIER', kind: 'Architecture & interiors', url: 'https://atelier-ten-blush.vercel.app' },
-  { no: '04', slug: 'maison-elan', name: 'MAISON ÉLAN', kind: 'Fashion house', url: 'https://maison-elan-swart.vercel.app' },
-  { no: '05', slug: 'syntra-ai', name: 'SYNTRA AI', kind: 'AI platform', url: 'https://syntra-ai-sand.vercel.app' },
-  { no: '06', slug: 'aurelia', name: 'AURELIA', kind: 'Luxury travel', url: 'https://aurelia-three-indol.vercel.app' },
-  { no: '07', slug: 'monvex', name: 'MONVEX', kind: 'Digital banking', url: 'https://monvex-sand.vercel.app' },
-  { no: '08', slug: 'vitalora', name: 'VITALORA', kind: 'Healthcare', url: 'https://vitalora-jade.vercel.app' },
-  { no: '09', slug: 'oblivion', name: 'OBLIVION', kind: 'Gaming & esports', url: 'https://oblivion-bay.vercel.app' },
-  { no: '10', slug: 'ambertide', name: 'AMBERTIDE', kind: 'Music festival', url: 'https://ambertide.vercel.app' },
-]
-
-// The three core services. `short` is the name used in the footer and the contact form.
-export const services = [
-  {
-    no: '01',
-    key: 'build',
-    title: ['Website and', 'App Development'],
-    short: 'Website and App Development',
-    copy: 'We architect and build bespoke, high-performance web and mobile applications with native artificial intelligence capabilities engineered into the foundation.',
-    features: [
-      'Custom AI web applications & SaaS platforms',
-      'Modern, high-conversion responsive UX/UI',
-      'Scalable full-stack Next.js & React architectures',
-      'Seamless LLM & multimodal API integrations',
-    ],
-    tags: ['Web & Mobile', 'Next.js / React', 'AI-Native UI', 'Full-Stack'],
-  },
-  {
-    no: '02',
-    key: 'automation',
-    title: ['AI Automation', 'Workflows'],
-    short: 'AI Automation (n8n, Make.com, Zapier)',
-    copy: 'We eliminate manual operational drag by building custom automated pipelines using n8n, Make.com, and Zapier to connect tools, sync data, and run operations on autopilot.',
-    features: [
-      'Enterprise workflow orchestration via n8n & Make.com',
-      'Zapier multi-step logic & custom webhooks',
-      'Cross-platform CRM, ERP, and database sync',
-      'Self-healing, zero-touch operational pipelines',
-    ],
-    tags: ['n8n', 'Make.com', 'Zapier', 'Pipelines', 'Zero-Touch'],
-  },
-  {
-    no: '03',
-    key: 'agents',
-    title: ['AI Agents and', 'Chatbots'],
-    short: 'AI Agents and Chatbots',
-    copy: 'Autonomous multi-agent ecosystems and intelligent conversational chatbots trained on your proprietary data to handle customer inquiries, execute tasks, and operate 24/7.',
-    features: [
-      '24/7 intelligent customer care & lead generation',
-      'Autonomous multi-agent execution & task handoff',
-      'RAG systems grounded in your enterprise knowledge',
-      'Tool-calling agents with API & database execution',
-    ],
-    tags: ['Autonomous Agents', '24/7 Chatbots', 'RAG Knowledge', 'Tool Calling'],
-  },
-]
+// The project showcase and the three core services, with the copy for each one's
+// own page, live in src/data/ (the build script reads the same files).
+export { projects, projectBySlug, projectPath } from './data/projects.mjs'
+export { services, serviceBySlug, servicePath } from './data/services.mjs'
 
 // Engagement steps on the Approach page. Edit freely to match how you really work.
 export const process = [
