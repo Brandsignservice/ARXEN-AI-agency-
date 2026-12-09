@@ -63,7 +63,7 @@ export default function Approach() {
       <div className="section-shell">
         <div className="approach-shell">
           <div className="approach-title">
-            <Eyebrow number="03">OUR APPROACH</Eyebrow>
+            <Eyebrow>OUR APPROACH</Eyebrow>
             <Lines lines={['Make the', <em key="c">complex</em>, 'inevitable.']} />
           </div>
           <div className="approach-body">

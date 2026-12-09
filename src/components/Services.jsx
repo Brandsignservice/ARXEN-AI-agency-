@@ -192,7 +192,7 @@ export default function Services() {
       <div className="section-shell">
         <div className="section-intro">
           <div>
-            <Eyebrow number="01">OUR CORE SERVICES</Eyebrow>
+            <Eyebrow>OUR CORE SERVICES</Eyebrow>
             <Lines lines={['Beyond automation.', <em key="a">Advantage.</em>]} />
           </div>
           <Reveal as="p" delay={200}>

@@ -28,7 +28,6 @@ export function ProjectsPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="02"
         label="SELECTED WORK"
         lines={['Built to be', <em key="s">seen.</em>]}
         lede={`${projects.length} concept websites across ${projects.length} industries, each designed and built end to end. Open any of them to explore the live site.`}
@@ -44,7 +43,6 @@ export function ServicesPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="03"
         label="OUR CORE SERVICES"
         form="all"
         lines={['Beyond automation.', <em key="a">Advantage.</em>]}
@@ -61,7 +59,6 @@ export function ApproachPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="04"
         label="OUR APPROACH"
         form="coil"
         lines={['Make the', <em key="c">complex</em>, 'inevitable.']}
@@ -79,7 +76,6 @@ export function AboutPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        number="01"
         label="ABOUT ARXEN"
         form="sphere"
         lines={['Infrastructure', <em key="i">for intelligence.</em>]}

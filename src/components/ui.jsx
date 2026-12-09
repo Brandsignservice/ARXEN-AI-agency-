@@ -54,10 +54,10 @@ export function Lines({ as: Tag = 'h2', lines, delay = 0, show, className = '' }
 }
 
 /** Small mono label that decodes itself when it appears. */
-export function Eyebrow({ children, number, show }) {
+export function Eyebrow({ children, show }) {
   const [ref, inView] = useInView()
   const visible = show ?? inView
-  const text = `${number ? `${number} / ` : ''}${children}`
+  const text = String(children)
   const output = useScramble(text, visible)
   return (
     <div ref={ref} className={`eyebrow ${visible ? 'is-in' : ''}`} aria-label={text}>
@@ -130,7 +130,7 @@ export function ArrowLink({ href, children, className = '' }) {
 }
 
 /** Header block shared by every inner page. `form` picks the point-field shape shown beside it. */
-export function PageHero({ ready, number, label, lines, lede, form, children }) {
+export function PageHero({ ready, label, lines, lede, form, children }) {
   const on = useIntro(ready)
   return (
     <section className={`page-hero ${on ? 'is-ready' : ''}`}>
@@ -147,7 +147,7 @@ export function PageHero({ ready, number, label, lines, lede, form, children }) 
         </div>
       )}
       <div className="section-shell page-hero-shell">
-        <Eyebrow number={number} show={on}>
+        <Eyebrow show={on}>
           {label}
         </Eyebrow>
         <Lines as="h1" lines={lines} show={on} delay={120} />

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { navLinks } from '../content'
+import { CONVERSATION_URL, navLinks } from '../content'
 import { useScrollFrame } from '../hooks'
 import { Link, useRouter } from '../router'
 import { Logo, SwapArrow } from './ui'
@@ -58,9 +58,9 @@ export default function Navbar({ ready }) {
               </Link>
             ))}
           </nav>
-          <Link className="nav-cta" href="/contact">
-            Start a conversation <SwapArrow size={15} />
-          </Link>
+          <a className="nav-cta" href={CONVERSATION_URL} target="_blank" rel="noopener noreferrer">
+            WhatsApp us <SwapArrow size={15} />
+          </a>
           <button className="menu-trigger" aria-label="Open menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
             <Menu size={23} />
           </button>
@@ -78,13 +78,12 @@ export default function Navbar({ ready }) {
           {navLinks.map(({ href, label }, i) => (
             <Link key={href} href={href} onClick={close} style={{ '--i': i }} className={path === href ? 'is-active' : ''}>
               <span>{label}</span>
-              <small>0{i + 1}</small>
             </Link>
           ))}
         </nav>
-        <Link className="mobile-menu-contact" href="/contact" onClick={close} style={{ '--i': navLinks.length }}>
-          Start a conversation <ArrowUpRight size={16} />
-        </Link>
+        <a className="mobile-menu-contact" href={CONVERSATION_URL} target="_blank" rel="noopener noreferrer" onClick={close} style={{ '--i': navLinks.length }}>
+          WhatsApp us <ArrowUpRight size={16} />
+        </a>
       </div>
     </>
   )

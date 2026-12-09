@@ -8,8 +8,7 @@ import { prefersReducedMotion } from '../hooks'
 const TAU = Math.PI * 2
 const CAMERA = 3.4
 const HOLD = 5.5 // seconds a form rests before the next morph
-const ACCENT = '#ff8a3d'
-const BRIGHT = '#fff1e6'
+const BRIGHT = '#effff5'
 
 function seeded(seed) {
   let s = seed
@@ -89,6 +88,8 @@ export default function SignalField({ onForm, only, page = false }) {
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')
+    // Same accent as the rest of the site (styles.css --accent).
+    const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#22c55e'
     const reduce = prefersReducedMotion()
     const compact = window.matchMedia('(max-width: 900px)')
 

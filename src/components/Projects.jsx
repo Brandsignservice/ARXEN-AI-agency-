@@ -51,7 +51,7 @@ export default function ProjectsTeaser({ count = 4 }) {
       <div className="section-shell">
         <div className="section-intro">
           <div>
-            <Eyebrow number="02">SELECTED WORK</Eyebrow>
+            <Eyebrow>SELECTED WORK</Eyebrow>
             <Lines lines={['Built to be', <em key="s">seen.</em>]} />
           </div>
           <Reveal delay={200}>
