@@ -66,7 +66,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = titles[path] ?? 'Page not found — ARXEN'
+    document.title = titles[path] ?? 'Page not found — ARTAXEN'
   }, [path])
 
   // Intelligence used to be its own page; it is now the second half of Approach.

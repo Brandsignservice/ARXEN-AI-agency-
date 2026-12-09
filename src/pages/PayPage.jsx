@@ -149,7 +149,7 @@ export default function PayPage({ ready: fontsReady }) {
       </div>
 
       <footer className="pay-foot">
-        <span>© {new Date().getFullYear()} ARXEN AI SYSTEMS</span>
+        <span>© {new Date().getFullYear()} ARTAXEN AI SYSTEMS</span>
         <a href={`mailto:${EMAIL}`}>Question about a payment? {EMAIL}</a>
       </footer>
     </div>

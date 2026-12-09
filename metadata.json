@@ -1,6 +1,6 @@
 {
-  "name": "ARXEN — AI Systems",
-  "description": "Infrastructure for intelligence. Arxen AI specializes in Website & App Development, AI Automation (n8n, Make.com, Zapier), and AI Agents & Chatbots.",
+  "name": "ARTAXEN — AI Systems",
+  "description": "Infrastructure for intelligence. Artaxen AI specializes in Website & App Development, AI Automation (n8n, Make.com, Zapier), and AI Agents & Chatbots.",
   "capabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

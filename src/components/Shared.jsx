@@ -65,13 +65,13 @@ export function Footer() {
             for intelligence.
           </p>
           <div className="footer-social">
-            <a href={SOCIAL.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`Message ARXEN on WhatsApp (${SOCIAL.whatsapp.handle})`}>
+            <a href={SOCIAL.whatsapp.href} target="_blank" rel="noopener noreferrer" aria-label={`Message ARTAXEN on WhatsApp (${SOCIAL.whatsapp.handle})`}>
               <WhatsAppIcon size={17} />
             </a>
-            <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`ARXEN on Instagram (${SOCIAL.instagram.handle})`}>
+            <a href={SOCIAL.instagram.href} target="_blank" rel="noopener noreferrer" aria-label={`ARTAXEN on Instagram (${SOCIAL.instagram.handle})`}>
               <InstagramIcon size={17} />
             </a>
-            <a href={SOCIAL.linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="ARXEN on LinkedIn">
+            <a href={SOCIAL.linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="ARTAXEN on LinkedIn">
               <LinkedInIcon size={17} />
             </a>
           </div>
@@ -102,7 +102,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} ARXEN AI SYSTEMS</span>
+        <span>© {new Date().getFullYear()} ARTAXEN AI SYSTEMS</span>
         <span>MADE FOR THE NEXT SYSTEM</span>
         <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           Back to top <ChevronRight size={14} />

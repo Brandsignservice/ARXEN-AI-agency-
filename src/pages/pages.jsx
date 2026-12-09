@@ -46,7 +46,7 @@ export function ServicesPage({ ready }) {
         label="OUR CORE SERVICES"
         form="all"
         lines={['Beyond automation.', <em key="a">Advantage.</em>]}
-        lede="Arxen AI's core capabilities span three dedicated disciplines — engineered from first principles to scale your business with intelligence."
+        lede="Artaxen AI's core capabilities span three dedicated disciplines — engineered from first principles to scale your business with intelligence."
       />
       <ServiceRows />
       <CtaBand />
@@ -76,10 +76,10 @@ export function AboutPage({ ready }) {
     <>
       <PageHero
         ready={ready}
-        label="ABOUT ARXEN"
+        label="ABOUT ARTAXEN"
         form="sphere"
         lines={['Infrastructure', <em key="i">for intelligence.</em>]}
-        lede="ARXEN is an AI systems studio. We design, develop, and automate AI systems that turn complex operations into a competitive advantage."
+        lede="ARTAXEN is an AI systems studio. We design, develop, and automate AI systems that turn complex operations into a competitive advantage."
       />
       <section className="about section-pad">
         <div className="section-shell">
@@ -207,7 +207,7 @@ export function ContactPage({ ready }) {
         lede="Tell us where you want to go. Whether you need a full-scale AI application, end-to-end workflow automation, or custom conversational AI agents, we'll architect the exact system."
       >
         <div className="contact-actions">
-          <PrimaryButton href={whatsappLink("Hi ARXEN, I'd like to talk about a project.")}>WhatsApp us</PrimaryButton>
+          <PrimaryButton href={whatsappLink("Hi ARTAXEN, I'd like to talk about a project.")}>WhatsApp us</PrimaryButton>
           <EmailLink />
         </div>
       </PageHero>

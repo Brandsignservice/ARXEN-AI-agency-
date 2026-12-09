@@ -23,7 +23,7 @@ export const PAY = {
 export const whatsappLink = (text) => `${SOCIAL.whatsapp.href}?text=${encodeURIComponent(text)}`
 
 /** Where the main "WhatsApp us" buttons (navigation and the closing band) lead. */
-export const CONVERSATION_URL = whatsappLink("Hi ARXEN, I'd like to talk about a project.")
+export const CONVERSATION_URL = whatsappLink("Hi ARTAXEN, I'd like to talk about a project.")
 
 export const navLinks = [
   { href: '/about', label: 'About' },
@@ -35,13 +35,13 @@ export const navLinks = [
 
 // Browser tab titles per page.
 export const titles = {
-  '/': 'ARXEN — AI Systems',
-  '/projects': 'Projects — ARXEN',
-  '/services': 'Services — ARXEN',
-  '/approach': 'Approach — ARXEN',
-  '/about': 'About — ARXEN',
-  '/contact': 'Contact — ARXEN',
-  '/pay': 'Pay — ARXEN',
+  '/': 'ARTAXEN — AI Systems',
+  '/projects': 'Projects — ARTAXEN',
+  '/services': 'Services — ARTAXEN',
+  '/approach': 'Approach — ARTAXEN',
+  '/about': 'About — ARTAXEN',
+  '/contact': 'Contact — ARTAXEN',
+  '/pay': 'Pay — ARTAXEN',
 }
 
 // Showcase on the Projects page, in this order. Each tile shows the image at
