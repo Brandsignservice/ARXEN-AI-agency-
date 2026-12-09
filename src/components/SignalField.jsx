@@ -3,7 +3,7 @@ import { prefersReducedMotion } from '../hooks'
 
 // Hero centrepiece: a field of points that assembles out of noise and then
 // morphs between three forms — a sphere, a coil and a wave — one for each
-// system ARXEN builds. Plain 2D canvas, no dependencies.
+// system ARTAXEN builds. Plain 2D canvas, no dependencies.
 
 const TAU = Math.PI * 2
 const CAMERA = 3.4

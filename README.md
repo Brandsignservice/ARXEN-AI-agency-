@@ -1,4 +1,4 @@
-# ARXEN AI Systems
+# ARTAXEN AI Systems
 
 Infrastructure for intelligence.
 

@@ -168,7 +168,7 @@ export function ServiceRows() {
                 <Reveal delay={280}>
                   <a
                     className="wa-button"
-                    href={whatsappLink(`Hi ARXEN, I'm interested in ${service.short}.`)}
+                    href={whatsappLink(`Hi ARTAXEN, I'm interested in ${service.short}.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
