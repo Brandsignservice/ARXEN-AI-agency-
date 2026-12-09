@@ -1,12 +1,13 @@
 // Runs after `vite build`. The site is a single-page app, so without this every
 // URL would ship the same <head>. This writes:
-//   dist/<page>/index.html  one file per page with its own title, description,
-//                           canonical URL, sharing tags and a plain-text summary
+//   dist/<page>/index.html  one file per page (including every service and project
+//                           page) with its own title, description, canonical URL,
+//                           sharing tags, structured data and a plain-text summary
 //   dist/sitemap.xml, dist/robots.txt
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { OG_IMAGE, SITE_NAME, SITE_URL, canonical, organizationSchema, pages, websiteSchema } from '../src/seo.mjs'
+import { OG_IMAGE, SITE_NAME, SITE_URL, canonical, pages, schemasFor } from '../src/seo.mjs'
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -18,12 +19,13 @@ for (const marker of ['<!--seo-->', '<div id="root"></div>']) {
 
 const links = Object.entries(pages)
   .filter(([, page]) => page.index !== false)
-  .map(([path]) => `<a href="${path}">${path === '/' ? 'Home' : path[1].toUpperCase() + path.slice(2)}</a>`)
+  .map(([path, page]) => `<a href="${path}">${escape(page.label ?? (path === '/' ? 'Home' : path[1].toUpperCase() + path.slice(2)))}</a>`)
   .join(' · ')
 
 function render(path, page) {
   const url = canonical(path)
-  const schemas = path === '/' ? [organizationSchema, websiteSchema] : []
+  const schemas = schemasFor(path)
+  const image = page.image ?? OG_IMAGE
   const head = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
@@ -34,14 +36,14 @@ function render(path, page) {
     `<meta property="og:title" content="${escape(page.title)}" />`,
     `<meta property="og:description" content="${escape(page.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${OG_IMAGE}" />`,
+    `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:height" content="${page.image ? 750 : 630}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escape(page.title)}" />`,
     `<meta name="twitter:description" content="${escape(page.description)}" />`,
-    `<meta name="twitter:image" content="${OG_IMAGE}" />`,
-    ...schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`),
+    `<meta name="twitter:image" content="${image}" />`,
+    ...schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`),
   ].join('\n    ')
 
   // Readable without JavaScript; React replaces it as soon as the app starts.

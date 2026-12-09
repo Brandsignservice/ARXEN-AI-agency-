@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client'
 import Navbar from './components/Navbar'
 import { Footer } from './components/Shared'
 import { AboutPage, ApproachPage, ContactPage, Home, NotFound, ProjectsPage, ServicesPage } from './pages/pages'
+import { ProjectDetailPage, ServiceDetailPage } from './pages/details'
 import PayPage from './pages/PayPage'
-import { OG_IMAGE, SITE_NAME, canonical, notFound, pages as seoPages } from './seo.mjs'
+import { projectBySlug, serviceBySlug } from './content'
+import { OG_IMAGE, SITE_NAME, canonical, notFound, pages as seoPages, schemasFor } from './seo.mjs'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
 import { Router, useRouter } from './router'
 import './styles.css'
@@ -20,10 +22,25 @@ const pages = {
   '/pay': PayPage,
 }
 
+// Inner pages: /services/<slug> and /projects/<slug>.
+const collections = {
+  services: { Page: ServiceDetailPage, bySlug: serviceBySlug },
+  projects: { Page: ProjectDetailPage, bySlug: projectBySlug },
+}
+
+function resolve(path) {
+  if (pages[path]) return { Page: pages[path] }
+  const [, section, slug, rest] = path.split('/')
+  const collection = collections[section]
+  if (collection && rest === undefined && Object.hasOwn(collection.bySlug, slug)) return { Page: collection.Page, slug }
+  return { Page: NotFound }
+}
+
 // Keep the <head> in step with the page being shown (the per-page HTML files only cover the first load).
 function applySeo(path) {
   const page = seoPages[path] ?? notFound
   const url = canonical(path)
+  const image = page.image ?? OG_IMAGE
   const set = (selector, create, value, attribute = 'content') => {
     let el = document.head.querySelector(selector)
     if (!el) {
@@ -44,11 +61,18 @@ function applySeo(path) {
   og('og:title', page.title)
   og('og:description', page.description)
   og('og:url', url)
-  og('og:image', OG_IMAGE)
+  og('og:image', image)
   meta('twitter:card', 'summary_large_image')
   meta('twitter:title', page.title)
   meta('twitter:description', page.description)
-  meta('twitter:image', OG_IMAGE)
+  meta('twitter:image', image)
+  document.head.querySelectorAll('script[type="application/ld+json"]').forEach((el) => el.remove())
+  for (const schema of seoPages[path] ? schemasFor(path) : []) {
+    const el = document.createElement('script')
+    el.type = 'application/ld+json'
+    el.textContent = JSON.stringify(schema)
+    document.head.appendChild(el)
+  }
 }
 
 // Soft light that trails the cursor across the whole page.
@@ -105,7 +129,7 @@ function App() {
     if (path === '/intelligence') replace('/approach#difference')
   }, [path, replace])
 
-  const Page = pages[path] ?? NotFound
+  const { Page, slug } = resolve(path)
   const bare = path === '/pay' // the payment page has its own minimal header and footer
 
   return (
@@ -114,7 +138,7 @@ function App() {
       {/* Keyed by path so each page mounts fresh and replays its entrance. */}
       <div className={`page ${leaving ? 'is-leaving' : ''}`} key={path}>
         <main>
-          <Page ready={ready} />
+          <Page ready={ready} slug={slug} />
         </main>
         {!bare && <Footer />}
       </div>

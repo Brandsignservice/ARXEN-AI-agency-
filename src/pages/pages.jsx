@@ -30,7 +30,7 @@ export function ProjectsPage({ ready }) {
         ready={ready}
         label="SELECTED WORK"
         lines={['Built to be', <em key="s">seen.</em>]}
-        lede={`${projects.length} concept websites across ${projects.length} industries, each designed and built end to end. Open any of them to explore the live site.`}
+        lede={`${projects.length} concept websites across ${projects.length} industries, each designed and built end to end. Open any of them to see what we built, or visit the live site.`}
       />
       <ProjectGrid />
       <CtaBand />

@@ -139,10 +139,10 @@ export function ArrowLink({ href, children, className = '' }) {
 }
 
 /** Header block shared by every inner page. `form` picks the point-field shape shown beside it. */
-export function PageHero({ ready, label, lines, lede, form, children }) {
+export function PageHero({ ready, label, lines, lede, form, crumbs, compact = false, children }) {
   const on = useIntro(ready)
   return (
-    <section className={`page-hero ${on ? 'is-ready' : ''}`}>
+    <section className={`page-hero ${compact ? 'is-compact' : ''} ${on ? 'is-ready' : ''}`}>
       <div className="grid-texture" aria-hidden="true" />
       <div className="page-hero-glow" aria-hidden="true" />
       {form ? (
@@ -156,6 +156,17 @@ export function PageHero({ ready, label, lines, lede, form, children }) {
         </div>
       )}
       <div className="section-shell page-hero-shell">
+        {crumbs && (
+          <Reveal as="nav" className="crumbs" aria-label="Breadcrumb" show={on}>
+            <Link href="/">Home</Link>
+            {crumbs.map(([name, href]) => (
+              <React.Fragment key={name}>
+                <i aria-hidden="true" />
+                {href ? <Link href={href}>{name}</Link> : <span aria-current="page">{name}</span>}
+              </React.Fragment>
+            ))}
+          </Reveal>
+        )}
         <Eyebrow show={on}>
           {label}
         </Eyebrow>

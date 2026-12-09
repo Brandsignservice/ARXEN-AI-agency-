@@ -7,6 +7,7 @@ import { Logo, SwapArrow } from './ui'
 
 export default function Navbar({ ready }) {
   const { path } = useRouter()
+  const isCurrent = (href) => path === href || path.startsWith(`${href}/`)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -53,7 +54,7 @@ export default function Navbar({ ready }) {
           <Logo />
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navLinks.map(({ href, label }) => (
-              <Link key={href} href={href} className={path === href ? 'is-active' : ''} aria-current={path === href ? 'page' : undefined}>
+              <Link key={href} href={href} className={isCurrent(href) ? 'is-active' : ''} aria-current={isCurrent(href) ? 'page' : undefined}>
                 {label}
               </Link>
             ))}
@@ -76,7 +77,7 @@ export default function Navbar({ ready }) {
         </div>
         <nav>
           {navLinks.map(({ href, label }, i) => (
-            <Link key={href} href={href} onClick={close} style={{ '--i': i }} className={path === href ? 'is-active' : ''}>
+            <Link key={href} href={href} onClick={close} style={{ '--i': i }} className={isCurrent(href) ? 'is-active' : ''}>
               <span>{label}</span>
             </Link>
           ))}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Check, ChevronRight, Copy } from 'lucide-react'
-import { CONVERSATION_URL, EMAIL, SOCIAL } from '../content'
+import { CONVERSATION_URL, EMAIL, SOCIAL, servicePath, services } from '../content'
 import { Link } from '../router'
 import { Eyebrow, InstagramIcon, Lines, LinkedInIcon, Logo, PrimaryButton, Reveal, WhatsAppIcon } from './ui'
 
@@ -83,6 +83,14 @@ export function Footer() {
             <Link href="/projects">Projects</Link>
             <Link href="/services">Services</Link>
             <Link href="/approach">Approach</Link>
+          </div>
+          <div>
+            <span>SERVICES</span>
+            {services.map((service) => (
+              <Link key={service.key} href={servicePath(service)}>
+                {service.title.join(' ')}
+              </Link>
+            ))}
           </div>
           <div>
             <span>CONNECT</span>
