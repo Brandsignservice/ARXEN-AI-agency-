@@ -4,7 +4,7 @@ import Navbar from './components/Navbar'
 import { Footer } from './components/Shared'
 import { AboutPage, ApproachPage, ContactPage, Home, NotFound, ProjectsPage, ServicesPage } from './pages/pages'
 import PayPage from './pages/PayPage'
-import { titles } from './content'
+import { OG_IMAGE, SITE_NAME, canonical, notFound, pages as seoPages } from './seo.mjs'
 import { hasFinePointer, prefersReducedMotion } from './hooks'
 import { Router, useRouter } from './router'
 import './styles.css'
@@ -18,6 +18,37 @@ const pages = {
   '/about': AboutPage,
   '/contact': ContactPage,
   '/pay': PayPage,
+}
+
+// Keep the <head> in step with the page being shown (the per-page HTML files only cover the first load).
+function applySeo(path) {
+  const page = seoPages[path] ?? notFound
+  const url = canonical(path)
+  const set = (selector, create, value, attribute = 'content') => {
+    let el = document.head.querySelector(selector)
+    if (!el) {
+      el = document.createElement(create.tag)
+      Object.entries(create.attrs).forEach(([key, val]) => el.setAttribute(key, val))
+      document.head.appendChild(el)
+    }
+    el.setAttribute(attribute, value)
+  }
+  const meta = (name, value) => set(`meta[name="${name}"]`, { tag: 'meta', attrs: { name } }, value)
+  const og = (property, value) => set(`meta[property="${property}"]`, { tag: 'meta', attrs: { property } }, value)
+  document.title = page.title
+  meta('description', page.description)
+  meta('robots', page.index === false ? 'noindex, follow' : 'index, follow, max-image-preview:large')
+  set('link[rel="canonical"]', { tag: 'link', attrs: { rel: 'canonical' } }, url, 'href')
+  og('og:type', 'website')
+  og('og:site_name', SITE_NAME)
+  og('og:title', page.title)
+  og('og:description', page.description)
+  og('og:url', url)
+  og('og:image', OG_IMAGE)
+  meta('twitter:card', 'summary_large_image')
+  meta('twitter:title', page.title)
+  meta('twitter:description', page.description)
+  meta('twitter:image', OG_IMAGE)
 }
 
 // Soft light that trails the cursor across the whole page.
@@ -66,7 +97,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = titles[path] ?? 'Page not found — ARTAXEN'
+    applySeo(path)
   }, [path])
 
   // Intelligence used to be its own page; it is now the second half of Approach.

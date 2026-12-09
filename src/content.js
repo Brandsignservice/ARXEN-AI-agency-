@@ -33,17 +33,6 @@ export const navLinks = [
   { href: '/pay', label: 'Pay' },
 ]
 
-// Browser tab titles per page.
-export const titles = {
-  '/': 'ARTAXEN — AI Systems',
-  '/projects': 'Projects — ARTAXEN',
-  '/services': 'Services — ARTAXEN',
-  '/approach': 'Approach — ARTAXEN',
-  '/about': 'About — ARTAXEN',
-  '/contact': 'Contact — ARTAXEN',
-  '/pay': 'Pay — ARTAXEN',
-}
-
 // Showcase on the Projects page, in this order. Each tile shows the image at
 // public/assets/projects/<slug>.webp (a 1200x750 capture of the site's front page).
 export const projects = [
