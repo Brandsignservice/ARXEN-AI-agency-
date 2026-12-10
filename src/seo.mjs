@@ -157,7 +157,7 @@ export const organizationSchema = {
   name: SITE_NAME,
   alternateName: 'ARTAXEN AI Systems',
   url: `${SITE_URL}/`,
-  logo: `${SITE_URL}/icons/apple-touch-icon.png`,
+  logo: `${SITE_URL}/icons/favicon-192.png`,
   image: OG_IMAGE,
   description: pages['/'].description,
   slogan: 'Infrastructure for intelligence.',
@@ -186,6 +186,7 @@ export const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
+  alternateName: ['Artaxen', 'ARTAXEN AI Systems', 'artaxen.com'],
   url: `${SITE_URL}/`,
   publisher: { '@id': `${SITE_URL}/#organization` },
 }
